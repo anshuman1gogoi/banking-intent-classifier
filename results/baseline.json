@@ -1,0 +1,11 @@
+{
+  "model": "tfidf_logreg",
+  "validation": {
+    "accuracy": 0.8821,
+    "macro_f1": 0.8772
+  },
+  "test": {
+    "accuracy": 0.8896,
+    "macro_f1": 0.8897
+  }
+}
