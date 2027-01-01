@@ -58,13 +58,15 @@ def main(argv=None):
         id2label=dict(enumerate(names)), label2id={n: i for i, n in enumerate(names)})
 
     model_dir = Path("models") / args.name
+    steps_per_epoch = -(-len(train_ds) // args.batch_size)          # ceil division
+    warmup_steps = int(0.1 * steps_per_epoch * args.epochs)          # warm up for the first 10% of training
     targs = TrainingArguments(
         output_dir=str(model_dir),
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="macro_f1", greater_is_better=True,
         learning_rate=args.lr, num_train_epochs=args.epochs,
         per_device_train_batch_size=args.batch_size, per_device_eval_batch_size=64,
-        weight_decay=0.01, warmup_ratio=0.1, seed=args.seed,
+        weight_decay=0.01, warmup_steps=warmup_steps, seed=args.seed,
         fp16=torch.cuda.is_available(), logging_steps=50, report_to="none")
 
     trainer = Trainer(model=model, args=targs, train_dataset=train_ds, eval_dataset=val_ds,
