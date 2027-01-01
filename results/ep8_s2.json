@@ -1,0 +1,17 @@
+{
+  "model": "distilbert-base-uncased",
+  "run": "ep8_s2",
+  "train_seconds": 156.3,
+  "parameters": 67012685,
+  "hyperparameters": {
+    "epochs": 8,
+    "lr": 5e-05,
+    "batch_size": 32,
+    "max_length": 128,
+    "seed": 2
+  },
+  "validation": {
+    "accuracy": 0.9171,
+    "macro_f1": 0.9176
+  }
+}
