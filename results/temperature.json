@@ -1,0 +1,24 @@
+{
+  "run": "final_s42",
+  "temperature": 1.15,
+  "before": {
+    "nll_val": 0.2947,
+    "nll_test": 0.3182,
+    "ece_val": 0.0316,
+    "ece_test": 0.0359,
+    "test_accuracy": 0.9244,
+    "threshold": 0.96,
+    "test_coverage_at_threshold": 0.8555,
+    "test_accuracy_on_handled": 0.9776
+  },
+  "after": {
+    "nll_val": 0.286,
+    "nll_test": 0.3057,
+    "ece_val": 0.0173,
+    "ece_test": 0.0183,
+    "test_accuracy": 0.9244,
+    "threshold": 0.92,
+    "test_coverage_at_threshold": 0.8588,
+    "test_accuracy_on_handled": 0.9777
+  }
+}
